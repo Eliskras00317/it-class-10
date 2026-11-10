@@ -8,7 +8,7 @@ interface Props {
 }
 
 const tabs: { id: AdminTab; label: string; badge?: number }[] = [
-  { id: 'pending', label: 'Në Pritje', badge: 4 },
+  { id: 'pending', label: 'Në Pritje',  },
   { id: 'users', label: 'Nxënësit' },
   { id: 'quizzes', label: 'Quiz-et' },
   { id: 'announcements', label: 'Njoftime' },

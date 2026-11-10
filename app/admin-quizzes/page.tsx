@@ -4,7 +4,7 @@ import QuizBuilderLayout from './components/QuizBuilderLayout';
 
 export default function AdminQuizzesPage() {
   return (
-    <AppLayout role="admin" userName="Msc. Erion Hoxha" userLevel="Pro" userPoints={0}>
+    <AppLayout role="admin" userName="Msc. Elis Krasniqi" userLevel="Pro" userPoints={0}>
       <div className="p-6 max-w-7xl mx-auto">
         <div className="mb-8">
           <h1 className="text-2xl font-bold text-foreground">Menaxhimi i Quiz-eve</h1>

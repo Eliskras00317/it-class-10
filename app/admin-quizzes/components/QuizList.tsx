@@ -165,20 +165,20 @@ export default function QuizList({ quizzes, selectedId, onEdit, onDelete, onClon
               placeholder="Search quizzes..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="input-base pl-8 pr-3 py-1.5 w-full text-xs"
+              className="input-field pl-8 pr-3 py-1.5 w-full text-xs"
             />
           </div>
           <select
             value={subjectFilter}
             onChange={(e) => setSubjectFilter(e.target.value)}
-            className="input-base px-2.5 py-1.5 text-xs cursor-pointer"
+            className="input-field px-2.5 py-1.5 text-xs cursor-pointer"
           >
             {SUBJECT_OPTIONS.map((s) => <option key={`subj-${s}`} value={s}>{s}</option>)}
           </select>
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="input-base px-2.5 py-1.5 text-xs cursor-pointer"
+            className="input-field px-2.5 py-1.5 text-xs cursor-pointer"
           >
             {STATUS_OPTIONS.map((s) => <option key={`stat-${s}`} value={s}>{s === 'All Status' ? s : s.charAt(0).toUpperCase() + s.slice(1)}</option>)}
           </select>

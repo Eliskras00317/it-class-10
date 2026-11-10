@@ -372,7 +372,7 @@ export default function QuizEditor({ quiz, onSave, onClose }: Props) {
                 <input
                   type="text"
                   placeholder="e.g. SQL Basics & SELECT Queries"
-                  className="input-base px-3 py-2.5 w-full text-sm"
+                  className="input-field px-3 py-2.5 w-full text-sm"
                   {...register('title', {
                     required: 'Quiz title is required',
                     minLength: { value: 5, message: 'Title must be at least 5 characters' },
@@ -390,7 +390,7 @@ export default function QuizEditor({ quiz, onSave, onClose }: Props) {
                     Subject <span className="text-rose">*</span>
                   </label>
                   <select
-                    className="input-base px-3 py-2.5 w-full text-sm cursor-pointer"
+                    className="input-field px-3 py-2.5 w-full text-sm cursor-pointer"
                     {...register('subject', { required: true })}
                   >
                     {SUBJECTS.map((s) => (
@@ -403,7 +403,7 @@ export default function QuizEditor({ quiz, onSave, onClose }: Props) {
                     Difficulty <span className="text-rose">*</span>
                   </label>
                   <select
-                    className="input-base px-3 py-2.5 w-full text-sm cursor-pointer"
+                    className="input-field px-3 py-2.5 w-full text-sm cursor-pointer"
                     {...register('difficulty', { required: true })}
                   >
                     <option value="beginner">Beginner</option>
@@ -425,7 +425,7 @@ export default function QuizEditor({ quiz, onSave, onClose }: Props) {
                     </label>
                     <input
                       type="number"
-                      className="input-base px-3 py-2 w-full text-sm tabular-nums"
+                      className="input-field px-3 py-2 w-full text-sm tabular-nums"
                       min="0" max="9999"
                       {...register('xpReward', {
                         required: 'XP reward required',
@@ -444,7 +444,7 @@ export default function QuizEditor({ quiz, onSave, onClose }: Props) {
                     </label>
                     <input
                       type="number"
-                      className="input-base px-3 py-2 w-full text-sm tabular-nums"
+                      className="input-field px-3 py-2 w-full text-sm tabular-nums"
                       min="0" max="9999"
                       {...register('coinReward', {
                         required: 'Coin reward required',
@@ -468,7 +468,7 @@ export default function QuizEditor({ quiz, onSave, onClose }: Props) {
                   </label>
                   <input
                     type="number"
-                    className="input-base px-3 py-2 w-full text-sm tabular-nums"
+                    className="input-field px-3 py-2 w-full text-sm tabular-nums"
                     min="1" max="180"
                     {...register('timeLimit', {
                       required: 'Time limit required',
@@ -487,7 +487,7 @@ export default function QuizEditor({ quiz, onSave, onClose }: Props) {
                   </label>
                   <input
                     type="number"
-                    className="input-base px-3 py-2 w-full text-sm tabular-nums"
+                    className="input-field px-3 py-2 w-full text-sm tabular-nums"
                     min="1" max="100"
                     {...register('passingScore', {
                       required: 'Passing score required',
@@ -692,7 +692,7 @@ export default function QuizEditor({ quiz, onSave, onClose }: Props) {
                                 onChange={(e) => updateQuestion(q.id, { text: e.target.value })}
                                 placeholder="Enter the question..."
                                 rows={2}
-                                className="input-base px-3 py-2 w-full text-sm resize-none"
+                                className="input-field px-3 py-2 w-full text-sm resize-none"
                               />
                             </div>
 
@@ -748,7 +748,7 @@ export default function QuizEditor({ quiz, onSave, onClose }: Props) {
                                             updateQuestion(q.id, { options: newOpts });
                                           }}
                                           placeholder={`Option ${letter}`}
-                                          className={`input-base px-3 py-1.5 flex-1 text-sm ${isCorrect ? 'border-primary/40 bg-primary/5' : ''}`}
+                                          className={`input-field px-3 py-1.5 flex-1 text-sm ${isCorrect ? 'border-primary/40 bg-primary/5' : ''}`}
                                         />
                                       </div>
                                     );
@@ -800,7 +800,7 @@ export default function QuizEditor({ quiz, onSave, onClose }: Props) {
                                   onChange={(e) => updateQuestion(q.id, { explanation: e.target.value })}
                                   placeholder="Explain why this is the correct answer..."
                                   rows={2}
-                                  className="input-base px-3 py-2 w-full text-sm resize-none"
+                                  className="input-field px-3 py-2 w-full text-sm resize-none"
                                 />
                               </div>
                               <div className="w-32">
@@ -813,7 +813,7 @@ export default function QuizEditor({ quiz, onSave, onClose }: Props) {
                                   onChange={(e) =>
                                     updateQuestion(q.id, { points: parseInt(e.target.value) || 0 })
                                   }
-                                  className="input-base px-3 py-1.5 w-full text-sm tabular-nums"
+                                  className="input-field px-3 py-1.5 w-full text-sm tabular-nums"
                                   min="1"
                                   max="100"
                                 />

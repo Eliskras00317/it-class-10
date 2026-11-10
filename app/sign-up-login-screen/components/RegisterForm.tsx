@@ -18,7 +18,7 @@ interface Props {
   onSwitchToLogin: () => void;
 }
 
-const classSections = ['10-A IT', '10-B IT', '10-C IT', '10-D IT'];
+const classSections = ['10/1', '10/2'];
 
 // Regjistron userin në Supabase Auth + krijon rreshtin në tabelën "students"
 const registerStudent = async (data: RegisterFormData) => {

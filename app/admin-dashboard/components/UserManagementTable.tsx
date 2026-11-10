@@ -91,7 +91,8 @@ export default function UserManagementTable() {
     const { data: students, error } = await supabase
       .from('students')
       .select('id, full_name, email, class, xp, last_active_date, created_at')
-      .eq('status', 'approved');
+      .eq('status', 'approved')
+      .eq('role', 'student'); // përjashto admin/teacher nga lista e nxënësve
 
     if (error) {
       toast.error('Nuk u ngarkuan nxënësit: ' + error.message);

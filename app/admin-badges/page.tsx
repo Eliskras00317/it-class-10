@@ -209,20 +209,32 @@ export default function AdminBadgesPage() {
             {badges.map((b) => (
               <div
                 key={b.id}
-                className={`card-elevated p-4 flex items-center gap-4 ${!b.is_active ? 'opacity-50' : ''}`}
+                className="card-elevated p-4 flex items-center gap-4"
+                style={!b.is_active ? { opacity: 0.5 } : undefined}
               >
                 <span className="text-2xl flex-shrink-0">{b.icon}</span>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
                     <p className="text-sm font-bold text-foreground">{b.name}</p>
-                    <span className="text-xs px-2 py-0.5 rounded-md bg-secondary text-muted-foreground">
+                    <span
+                      className="text-xs px-2 py-0.5 rounded-md"
+                      style={{ background: 'var(--secondary)', color: 'var(--muted-foreground)' }}
+                    >
                       {b.category}
                     </span>
-                    <span className="text-xs px-2 py-0.5 rounded-md bg-secondary text-muted-foreground">
+                    <span
+                      className="text-xs px-2 py-0.5 rounded-md"
+                      style={{ background: 'var(--secondary)', color: 'var(--muted-foreground)' }}
+                    >
                       {CONDITION_LABELS[b.condition_type]}
                     </span>
                     {!b.is_active && (
-                      <span className="text-xs px-2 py-0.5 rounded-md bg-rose/10 text-rose">Joaktiv</span>
+                      <span
+                        className="text-xs px-2 py-0.5 rounded-md"
+                        style={{ background: 'rgba(239,68,68,0.1)', color: '#f87171' }}
+                      >
+                        Joaktiv
+                      </span>
                     )}
                   </div>
                   <p className="text-xs text-muted-foreground mt-1">{b.description}</p>
@@ -236,7 +248,10 @@ export default function AdminBadgesPage() {
                   </button>
                   <button
                     onClick={() => handleDelete(b.id, b.name)}
-                    className="px-3 py-1.5 text-xs rounded-lg text-rose hover:bg-rose/10 transition-all"
+                    className="px-3 py-1.5 text-xs rounded-lg transition-all"
+                    style={{ color: '#f87171' }}
+                    onMouseEnter={(e) => (e.currentTarget.style.background = 'rgba(239,68,68,0.1)')}
+                    onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
                   >
                     Fshi
                   </button>
@@ -253,9 +268,15 @@ export default function AdminBadgesPage() {
 
         {/* Create / Edit modal */}
         {showForm && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4">
-            <div className="w-full max-w-lg rounded-xl border border-border bg-background shadow-xl max-h-[90vh] overflow-y-auto">
-              <div className="flex items-start justify-between border-b border-border px-5 py-4">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4">
+            <div
+              className="w-full max-w-lg rounded-xl shadow-xl max-h-[90vh] overflow-y-auto"
+              style={{ background: 'var(--card)', border: '1px solid var(--border)' }}
+            >
+              <div
+                className="flex items-start justify-between px-5 py-4"
+                style={{ borderBottom: '1px solid var(--border)' }}
+              >
                 <h3 className="text-sm font-bold text-foreground">
                   {editingId ? 'Edito Badge' : 'Badge i Ri'}
                 </h3>
@@ -273,7 +294,7 @@ export default function AdminBadgesPage() {
                       value={form.name}
                       onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
                       placeholder="p.sh. Speed Demon"
-                      className="input-base px-3 py-2 w-full text-sm"
+                      className="input-field text-sm"
                     />
                   </div>
                   <div>
@@ -282,7 +303,7 @@ export default function AdminBadgesPage() {
                       type="text"
                       value={form.icon}
                       onChange={(e) => setForm((f) => ({ ...f, icon: e.target.value }))}
-                      className="input-base px-3 py-2 w-full text-sm text-center text-lg"
+                      className="input-field text-sm text-center text-lg"
                       maxLength={4}
                     />
                   </div>
@@ -295,7 +316,7 @@ export default function AdminBadgesPage() {
                     onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
                     placeholder="Përshkrimi i shkurtër që e sheh studenti"
                     rows={2}
-                    className="input-base px-3 py-2 w-full text-sm resize-none"
+                    className="input-field text-sm resize-none"
                   />
                 </div>
 
@@ -304,7 +325,7 @@ export default function AdminBadgesPage() {
                   <select
                     value={form.category}
                     onChange={(e) => setForm((f) => ({ ...f, category: e.target.value }))}
-                    className="input-base px-3 py-2 w-full text-sm cursor-pointer"
+                    className="input-field text-sm cursor-pointer"
                   >
                     {CATEGORIES.map((c) => (
                       <option key={c} value={c}>{c}</option>
@@ -319,7 +340,7 @@ export default function AdminBadgesPage() {
                     onChange={(e) =>
                       setForm((f) => ({ ...f, condition_type: e.target.value as ConditionType, threshold_value2: null }))
                     }
-                    className="input-base px-3 py-2 w-full text-sm cursor-pointer"
+                    className="input-field text-sm cursor-pointer"
                   >
                     {Object.entries(CONDITION_LABELS).map(([key, label]) => (
                       <option key={key} value={key}>{label}</option>
@@ -344,7 +365,7 @@ export default function AdminBadgesPage() {
                         type="number"
                         value={form.threshold_value}
                         onChange={(e) => setForm((f) => ({ ...f, threshold_value: parseInt(e.target.value) || 0 }))}
-                        className="input-base px-3 py-2 w-full text-sm tabular-nums"
+                        className="input-field text-sm tabular-nums"
                         min={1}
                       />
                     </div>
@@ -357,7 +378,7 @@ export default function AdminBadgesPage() {
                           type="number"
                           value={form.threshold_value2 ?? 60}
                           onChange={(e) => setForm((f) => ({ ...f, threshold_value2: parseInt(e.target.value) || 0 }))}
-                          className="input-base px-3 py-2 w-full text-sm tabular-nums"
+                          className="input-field text-sm tabular-nums"
                           min={0}
                           max={100}
                         />
@@ -372,7 +393,7 @@ export default function AdminBadgesPage() {
                           type="number"
                           value={form.threshold_value2 ?? 3}
                           onChange={(e) => setForm((f) => ({ ...f, threshold_value2: parseInt(e.target.value) || 0 }))}
-                          className="input-base px-3 py-2 w-full text-sm tabular-nums"
+                          className="input-field text-sm tabular-nums"
                           min={1}
                         />
                       </div>
@@ -391,7 +412,10 @@ export default function AdminBadgesPage() {
                 </label>
               </div>
 
-              <div className="flex gap-3 justify-end px-5 py-4 border-t border-border">
+              <div
+                className="flex gap-3 justify-end px-5 py-4"
+                style={{ borderTop: '1px solid var(--border)' }}
+              >
                 <button onClick={() => setShowForm(false)} className="btn-secondary px-4 py-2 text-sm">
                   Anulo
                 </button>

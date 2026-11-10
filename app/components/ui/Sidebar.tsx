@@ -1,15 +1,15 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { supabase } from '@/lib/supabase';
 
 interface NavItem {
   id: string;
   label: string;
   href: string;
   icon: React.ReactNode;
-  badge?: number;
 }
 
 interface SidebarProps {
@@ -76,7 +76,25 @@ const studentNav: NavItem[] = [
         <line x1="12" y1="17" x2="12.01" y2="17" strokeWidth="3" strokeLinecap="round" />
       </svg>
     ),
-    badge: 3,
+  },
+  {
+    id: 'nav-labs',
+    label: 'Laboratorë',
+    href: '/labs',
+    icon: (
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+      >
+        <path d="M9 2v6.5L4.5 17a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L15 8.5V2" />
+        <line x1="9" y1="2" x2="15" y2="2" />
+        <line x1="7" y1="14" x2="17" y2="14" />
+      </svg>
+    ),
   },
   {
     id: 'nav-leaderboard',
@@ -174,7 +192,6 @@ const adminNav: NavItem[] = [
         <path d="M16 3.13a4 4 0 0 1 0 7.75" />
       </svg>
     ),
-    badge: 4,
   },
   {
     id: 'nav-admin-quizzes',
@@ -210,6 +227,25 @@ const adminNav: NavItem[] = [
       >
         <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
         <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+      </svg>
+    ),
+  },
+  {
+    id: 'nav-admin-labs',
+    label: 'Laboratorë',
+    href: '/admin-labs',
+    icon: (
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+      >
+        <path d="M9 2v6.5L4.5 17a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L15 8.5V2" />
+        <line x1="9" y1="2" x2="15" y2="2" />
+        <line x1="7" y1="14" x2="17" y2="14" />
       </svg>
     ),
   },
@@ -272,7 +308,93 @@ export default function Sidebar({ role, userName, userLevel, userPoints }: Sideb
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
 
+  // Badge live për admin: nxënës në pritje të aprovimit
+  const [pendingCount, setPendingCount] = useState(0);
+  // Badge live për student: quiz-e disponueshme (ende të pakryera)
+  const [availableQuizCount, setAvailableQuizCount] = useState(0);
+
   const navItems = role === 'admin' ? adminNav : studentNav;
+
+  // ── Admin: numëro nxënësit "pending" ────────────────────────────────────────
+  useEffect(() => {
+    if (role !== 'admin') return;
+
+    const fetchPending = async () => {
+      const { count } = await supabase
+        .from('students')
+        .select('id', { count: 'exact', head: true })
+        .eq('status', 'pending');
+      setPendingCount(count ?? 0);
+    };
+
+    fetchPending();
+
+    const channel = supabase
+      .channel('sidebar-pending-realtime')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'students' }, () => {
+        fetchPending();
+      })
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [role]);
+
+  // ── Student: numëro quiz-et e publikuara që ende s'i ka kryer ──────────────
+  useEffect(() => {
+    if (role !== 'student') return;
+
+    const fetchAvailable = async () => {
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+      if (!user) return;
+
+      const { data: student } = await supabase
+        .from('students')
+        .select('full_name')
+        .eq('auth_id', user.id)
+        .single();
+      if (!student) return;
+
+      const { data: quizzes } = await supabase
+        .from('quizzes')
+        .select('id')
+        .eq('status', 'published');
+
+      const { data: attempts } = await supabase
+        .from('quiz_attempts')
+        .select('quiz_id')
+        .eq('student_name', student.full_name);
+
+      const completedIds = new Set((attempts ?? []).map((a) => a.quiz_id));
+      const remaining = (quizzes ?? []).filter((q) => !completedIds.has(q.id)).length;
+      setAvailableQuizCount(remaining);
+    };
+
+    fetchAvailable();
+
+    const channel = supabase
+      .channel('sidebar-quizzes-realtime')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'quizzes' }, () => {
+        fetchAvailable();
+      })
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'quiz_attempts' }, () => {
+        fetchAvailable();
+      })
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [role]);
+
+  const getBadge = (itemId: string): number | undefined => {
+    if (itemId === 'nav-admin-users') return pendingCount > 0 ? pendingCount : undefined;
+    if (itemId === 'nav-quizzes') return availableQuizCount > 0 ? availableQuizCount : undefined;
+    return undefined;
+  };
 
   const levelColors: Record<string, string> = {
     Beginner: 'badge-beginner',
@@ -367,6 +489,7 @@ export default function Sidebar({ role, userName, userLevel, userPoints }: Sideb
       <nav className="flex-1 px-3 py-2 space-y-1 overflow-y-auto scrollbar-thin">
         {navItems.map((item) => {
           const isActive = pathname === item.href;
+          const badge = getBadge(item.id);
           return (
             <Link
               key={item.id}
@@ -380,20 +503,20 @@ export default function Sidebar({ role, userName, userLevel, userPoints }: Sideb
             >
               <span className="flex-shrink-0">{item.icon}</span>
               {!collapsed && <span className="flex-1 truncate">{item.label}</span>}
-              {!collapsed && item.badge && item.badge > 0 && (
+              {!collapsed && badge !== undefined && (
                 <span
                   className="flex-shrink-0 min-w-[20px] h-5 px-1.5 rounded-full text-xs font-bold flex items-center justify-center"
                   style={{ background: 'var(--negative)', color: 'white' }}
                 >
-                  {item.badge}
+                  {badge}
                 </span>
               )}
-              {collapsed && item.badge && item.badge > 0 && (
+              {collapsed && badge !== undefined && (
                 <span
                   className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full text-xs font-bold flex items-center justify-center"
                   style={{ background: 'var(--negative)', color: 'white', fontSize: '10px' }}
                 >
-                  {item.badge}
+                  {badge}
                 </span>
               )}
             </Link>
