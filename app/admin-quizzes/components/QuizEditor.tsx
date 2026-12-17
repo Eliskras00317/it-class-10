@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import {
-  Save, X, Trash2, GripVertical, Zap, Coins, Clock, Target,
+  Save, X, Trash2, GripVertical, Zap, Clock,
   RotateCcw, CheckSquare, ToggleLeft, List, ChevronDown, ChevronUp,
 } from 'lucide-react';
 import { createClient } from '@supabase/supabase-js';
@@ -416,7 +416,7 @@ export default function QuizEditor({ quiz, onSave, onClose }: Props) {
               {/* Rewards */}
               <div>
                 <p className="text-xs font-600 text-foreground mb-3">Completion Rewards</p>
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 gap-4">
                   <div>
                     <label className="block text-xs font-500 text-muted-foreground mb-1.5">
                       <span className="flex items-center gap-1.5">
@@ -436,30 +436,11 @@ export default function QuizEditor({ quiz, onSave, onClose }: Props) {
                       <p className="text-xs text-rose mt-1">{errors.xpReward.message}</p>
                     )}
                   </div>
-                  <div>
-                    <label className="block text-xs font-500 text-muted-foreground mb-1.5">
-                      <span className="flex items-center gap-1.5">
-                        <Coins size={11} className="text-amber" /> Coin Reward
-                      </span>
-                    </label>
-                    <input
-                      type="number"
-                      className="input-field px-3 py-2 w-full text-sm tabular-nums"
-                      min="0" max="9999"
-                      {...register('coinReward', {
-                        required: 'Coin reward required',
-                        min: { value: 0, message: 'Must be ≥ 0' },
-                      })}
-                    />
-                    {errors.coinReward && (
-                      <p className="text-xs text-rose mt-1">{errors.coinReward.message}</p>
-                    )}
-                  </div>
                 </div>
               </div>
 
-              {/* Time + Passing Score */}
-              <div className="grid grid-cols-2 gap-4">
+              {/* Time Limit */}
+              <div className="grid grid-cols-1 gap-4">
                 <div>
                   <label className="block text-xs font-600 text-foreground mb-1.5">
                     <span className="flex items-center gap-1.5">
@@ -477,26 +458,6 @@ export default function QuizEditor({ quiz, onSave, onClose }: Props) {
                   />
                   {errors.timeLimit && (
                     <p className="text-xs text-rose mt-1">{errors.timeLimit.message}</p>
-                  )}
-                </div>
-                <div>
-                  <label className="block text-xs font-600 text-foreground mb-1.5">
-                    <span className="flex items-center gap-1.5">
-                      <Target size={11} /> Passing Score (%)
-                    </span>
-                  </label>
-                  <input
-                    type="number"
-                    className="input-field px-3 py-2 w-full text-sm tabular-nums"
-                    min="1" max="100"
-                    {...register('passingScore', {
-                      required: 'Passing score required',
-                      min: { value: 1, message: 'Min 1%' },
-                      max: { value: 100, message: 'Max 100%' },
-                    })}
-                  />
-                  {errors.passingScore && (
-                    <p className="text-xs text-rose mt-1">{errors.passingScore.message}</p>
                   )}
                 </div>
               </div>
@@ -542,14 +503,8 @@ export default function QuizEditor({ quiz, onSave, onClose }: Props) {
                     <span className="flex items-center gap-1 text-primary">
                       <Zap size={11} />{watchedValues.xpReward} XP
                     </span>
-                    <span className="flex items-center gap-1 text-amber">
-                      <Coins size={11} />{watchedValues.coinReward} coins
-                    </span>
                     <span className="flex items-center gap-1 text-muted-foreground">
                       <Clock size={11} />{watchedValues.timeLimit}m
-                    </span>
-                    <span className="flex items-center gap-1 text-muted-foreground">
-                      <Target size={11} />{watchedValues.passingScore}% pass
                     </span>
                   </div>
                 </div>

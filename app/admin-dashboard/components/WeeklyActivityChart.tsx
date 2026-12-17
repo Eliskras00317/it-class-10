@@ -12,16 +12,11 @@ import {
   Legend,
 } from 'recharts';
 
-// Mock data — Backend integration point: fetch from /api/admin/analytics/weekly
-const data = [
-  { day: 'E Hën', attempts: 28, active: 19 },
-  { day: 'E Mar', attempts: 42, active: 27 },
-  { day: 'E Mër', attempts: 35, active: 23 },
-  { day: 'E Enj', attempts: 51, active: 31 },
-  { day: 'E Pre', attempts: 63, active: 38 },
-  { day: 'E Sht', attempts: 43, active: 28 },
-  { day: 'E Die', attempts: 18, active: 12 },
-];
+export interface WeeklyPoint {
+  day: string;
+  attempts: number;
+  active: number;
+}
 
 const CustomTooltip = ({ active, payload, label }: { active?: boolean; payload?: { value: number; name: string; color: string }[]; label?: string }) => {
   if (!active || !payload) return null;
@@ -39,7 +34,7 @@ const CustomTooltip = ({ active, payload, label }: { active?: boolean; payload?:
   );
 };
 
-export default function WeeklyActivityChart() {
+export default function WeeklyActivityChart({ data }: { data: WeeklyPoint[] }) {
   return (
     <ResponsiveContainer width="100%" height="100%">
       <AreaChart data={data} margin={{ top: 4, right: 4, bottom: 0, left: -20 }}>
@@ -55,7 +50,7 @@ export default function WeeklyActivityChart() {
         </defs>
         <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
         <XAxis dataKey="day" tick={{ fill: 'var(--muted-foreground)', fontSize: 11 }} axisLine={false} tickLine={false} />
-        <YAxis tick={{ fill: 'var(--muted-foreground)', fontSize: 11 }} axisLine={false} tickLine={false} />
+        <YAxis allowDecimals={false} tick={{ fill: 'var(--muted-foreground)', fontSize: 11 }} axisLine={false} tickLine={false} />
         <Tooltip content={<CustomTooltip />} />
         <Legend
           wrapperStyle={{ fontSize: '12px', color: 'var(--muted-foreground)', paddingTop: '8px' }}
